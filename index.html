@@ -725,16 +725,13 @@ function desenhar(estrelas) {
     b.setAttribute("aria-label", e.titulo || "Estrela");
     b._dados = e;
 
-    b.addEventListener("pointerenter", ev => { if (ev.pointerType === "mouse") mostrar(b); });
+       b.addEventListener("pointerenter", ev => { if (ev.pointerType === "mouse") mostrar(b); });
     b.addEventListener("pointerleave", ev => { if (ev.pointerType === "mouse") esconder(b); });
     b.addEventListener("focus", () => { if (b.matches(":focus-visible")) mostrar(b); });
     b.addEventListener("blur", () => esconder(b));
     b.addEventListener("click", ev => {
       ev.stopPropagation();
-      const toque = ev.pointerType === "touch" || ev.pointerType === "pen";
-      /* toque: 1.º toque mostra o cartão, 2.º abre a obra. Rato/teclado: abre logo. */
-      if (toque && !b.classList.contains("ativa")) mostrar(b);
-      else entrar(b);
+      entrar(b);   /* um só toque ou clique abre a obra */
     });
     ceu.appendChild(b);
   });
