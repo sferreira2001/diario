@@ -1180,6 +1180,14 @@ btnFecharContacto.addEventListener("click", voltar);
 construirContacto();
 document.querySelectorAll("[data-t]").forEach(n => { n.textContent = CONFIG.textos[n.dataset.t]; });
 
+/* O céu termina acima da barra, para as estrelas nunca taparem os botões */
+const barra = document.getElementById("barra");
+const FOLGA = 45;   /* px entre as estrelas mais baixas e a barra */
+
+new ResizeObserver(() => {
+  ceu.style.bottom = (cena.clientHeight - barra.offsetTop + FOLGA) + "px";
+}).observe(barra);
+   
 document.addEventListener("click", () => atual && esconder(atual));
 document.addEventListener("keydown", e => {
   if (e.key !== "Escape") return;
